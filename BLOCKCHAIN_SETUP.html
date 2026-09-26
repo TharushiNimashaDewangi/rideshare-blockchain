@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 2 — Blockchain Setup</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f5f3ee;color:#1a1a18;font-size:14px;line-height:1.6}
+.header{background:#0F6E56;color:#e8f5f1;padding:1.5rem 2rem}
+.header h1{font-size:18px;font-weight:500;margin-bottom:3px}
+.header p{font-size:12px;opacity:0.7}
+.content{max-width:820px;margin:0 auto;padding:1.5rem 2rem 3rem}
+
+.step{background:#fff;border:1px solid #e4e1da;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.step-header{display:flex;align-items:center;gap:12px;padding:1rem 1.25rem;border-bottom:1px solid #f0ede7}
+.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;background:#0F6E56}
+.step-info h2{font-size:14px;font-weight:600;margin-bottom:1px}
+.step-info p{font-size:12px;color:#888;margin:0}
+.step-time{font-size:11px;font-weight:600;padding:3px 9px;border-radius:10px;background:#E1F5EE;color:#085041;white-space:nowrap}
+.step-body{padding:1rem 1.25rem}
+
+.cmd{background:#1e1c2e;color:#c8c4f4;border-radius:7px;padding:9px 14px;font-family:monospace;font-size:12px;line-height:1.8;margin:8px 0;overflow-x:auto;white-space:pre}
+.note{border-radius:7px;padding:9px 12px;font-size:12.5px;margin:8px 0;line-height:1.6}
+.note-g{background:#E1F5EE;border:1px solid #9FE1CB;color:#085041}
+.note-a{background:#fef9ec;border:1px solid #f5d87a;color:#7a5c00}
+.note-r{background:#FAECE7;border:1px solid #F5C4B3;color:#4A1B0C}
+.ic{font-family:monospace;font-size:11px;background:#f0ede7;color:#1e4035;padding:1px 6px;border-radius:3px;font-weight:500}
+h3{font-size:13px;font-weight:600;margin:10px 0 5px}
+p{font-size:13px;color:#555;line-height:1.7;margin-bottom:4px}
+
+.folder{background:#f9f7f4;border-radius:8px;padding:10px 14px;font-family:monospace;font-size:12px;line-height:2;margin:8px 0;border:1px solid #e4e1da}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Week 2 — Blockchain Setup (Ganache + Truffle + Web3.py)</h1>
+  <p>K.T.N. Dewangi · 258216F · Do after Flutter app is working · Est. 3–4 hours total</p>
+</div>
+
+<div class="content">
+
+<div class="note note-a">
+  <strong>Before starting:</strong> Make sure your Flutter app is working end-to-end first. Blockchain is additive — it enhances what already works, not a replacement.
+</div>
+
+<!-- STEP 1 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <div class="step-info">
+      <h2>Install Ganache and Truffle on your Mac</h2>
+      <p>One-time setup — takes 5 minutes</p>
+    </div>
+    <div class="step-time">5 min</div>
+  </div>
+  <div class="step-body">
+    <h3>Install Node.js first (needed for Truffle):</h3>
+    <div class="cmd">brew install node</div>
+
+    <h3>Install Truffle globally:</h3>
+    <div class="cmd">npm install -g truffle</div>
+
+    <h3>Download Ganache GUI:</h3>
+    <p>Go to <span class="ic">https://trufflesuite.com/ganache/</span> → Download for Mac → Install it → Open it → Click "Quickstart Ethereum"</p>
+
+    <div class="note note-g">
+      ✅ Ganache opens and shows 10 test accounts each with 100 ETH. You will see addresses like 0x1234... These are your test blockchain accounts. No real money involved.
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <div class="step-info">
+      <h2>Create blockchain project and copy contract files</h2>
+      <p>Set up Truffle project structure</p>
+    </div>
+    <div class="step-time">5 min</div>
+  </div>
+  <div class="step-body">
+    <div class="cmd">cd ~/development/RP
+mkdir blockchain
+cd blockchain
+truffle init</div>
+
+    <p>This creates the Truffle folder structure. Now copy the files I wrote into the correct locations:</p>
+    <div class="folder">blockchain/
+├── contracts/
+│   ├── RideRecord.sol         ← copy here
+│   └── TrustLedger.sol        ← copy here
+├── migrations/
+│   └── 2_deploy_contracts.js  ← copy here
+├── blockchain_service.py      ← copy here
+├── blockchain_endpoints.py    ← copy here (add to main.py later)
+└── truffle-config.js          ← replace existing one</div>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-num">3</div>
+    <div class="step-info">
+      <h2>Compile and deploy smart contracts to Ganache</h2>
+      <p>Ganache must be running before this step</p>
+    </div>
+    <div class="step-time">5 min</div>
+  </div>
+  <div class="step-body">
+    <h3>Make sure Ganache is open and running, then:</h3>
+    <div class="cmd">cd ~/development/RP/blockchain
+
+# Compile the Solidity contracts
+truffle compile
+
+# Deploy to Ganache
+truffle migrate</div>
+
+    <div class="note note-g">
+      ✅ Success looks like:<br>
+      Deploying 'RideRecord'... 0x1234... (contract address)<br>
+      Deploying 'TrustLedger'... 0x5678... (contract address)<br>
+      This creates a build/contracts/ folder with JSON artifacts.
+    </div>
+    <div class="note note-r">
+      ❌ If truffle migrate fails — check Ganache is running on port 7545. Share the error here.
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-num">4</div>
+    <div class="step-info">
+      <h2>Add Web3.py to FastAPI and deploy</h2>
+      <p>Connect FastAPI to blockchain</p>
+    </div>
+    <div class="step-time">15 min</div>
+  </div>
+  <div class="step-body">
+    <h3>Add web3 to requirements.txt:</h3>
+    <div class="cmd">web3>=6.0.0</div>
+
+    <h3>Copy blockchain_service.py into rideshare_api folder:</h3>
+    <div class="cmd">cp ~/development/RP/blockchain/blockchain_service.py \
+   ~/development/RP/rideshare_api/
+
+cp -r ~/development/RP/blockchain/build \
+      ~/development/RP/rideshare_api/</div>
+
+    <h3>Add blockchain endpoints to main.py:</h3>
+    <p>Open <span class="ic">main.py</span> and add at the top:</p>
+    <div class="cmd">from blockchain_service import blockchain</div>
+    <p>Then paste all the endpoint code from <span class="ic">blockchain_endpoints.py</span> at the bottom of main.py.</p>
+
+    <h3>Redeploy:</h3>
+    <div class="cmd">cd ~/development/RP/rideshare_api
+gcloud run deploy rideshare-api \
+  --source . \
+  --region northamerica-south1 \
+  --platform managed \
+  --allow-unauthenticated \
+  --memory 2Gi \
+  --port 8080</div>
+
+    <div class="note note-a">
+      ⚠️ Cloud Run cannot connect to your local Ganache. For demo: run Ganache locally and point FastAPI to it using ngrok OR use a blockchain testnet. Tell me which you prefer and I set it up.
+    </div>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-num">5</div>
+    <div class="step-info">
+      <h2>Test blockchain endpoints</h2>
+      <p>Confirm contracts work via Swagger UI</p>
+    </div>
+    <div class="step-time">10 min</div>
+  </div>
+  <div class="step-body">
+    <h3>Open Swagger UI and test in order:</h3>
+    <p><strong>1.</strong> GET /blockchain/status → should show connected: true</p>
+    <p><strong>2.</strong> POST /blockchain/record-ride → record a test ride</p>
+    <p><strong>3.</strong> POST /blockchain/submit-rating → submit a rating for that ride</p>
+    <p><strong>4.</strong> GET /blockchain/verify-ride/{ride_id} → should show verified: true</p>
+    <p><strong>5.</strong> GET /blockchain/trust-history/{user_id} → shows trust score history</p>
+
+    <div class="note note-g">
+      ✅ When all 5 work — blockchain is fully integrated. Open Ganache GUI and look at the Transactions tab — you will see all your blockchain writes recorded there. Take a screenshot for your thesis.
+    </div>
+  </div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-num">6</div>
+    <div class="step-info">
+      <h2>Add "Verified ✓" badge to Flutter</h2>
+      <p>Show blockchain verification in the app</p>
+    </div>
+    <div class="step-time">20 min</div>
+  </div>
+  <div class="step-body">
+    <p>After rating is submitted in rate_ride_screen.dart — call the blockchain endpoint and show a verified badge. I write this Flutter code when you reach this step.</p>
+
+    <div class="note note-g">
+      <strong>What the user sees:</strong><br>
+      After submitting a rating → small banner appears: "✓ Recorded on blockchain — this rating cannot be modified"<br>
+      On trust badges → small chain icon appears next to "High Trust" badge
+    </div>
+
+    <p><strong>Thesis note (Chapter 4):</strong> "The blockchain layer implements the immutability principle described by Hawlitschek et al. [42] — ratings recorded on the Ethereum blockchain cannot be altered or deleted, preventing the fake review manipulation identified as a key vulnerability in centralised reputation systems."</p>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
